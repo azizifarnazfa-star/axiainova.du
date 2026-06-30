@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIA INOVA | Chemical Raw Material Trading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#FFFFFF;
+    --panel:#F4F7F5;
+    --panel-2:#EAF0EC;
+    --steel:#0B3D2E;
+    --teal:#1F7A52;
+    --amber:#0B3D2E;
+    --amber-dim:#0E5239;
+    --off:#10241B;
+    --off-dim:#4D6259;
+    --line: rgba(11,61,46,0.16);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--off);
+    font-family:'Inter', sans-serif;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  .bg-grid{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity:0.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{ display:flex; align-items:center; justify-content:space-between; padding:20px 32px; max-width:1180px; margin:0 auto;}
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-mark{
+    width:38px; height:38px; border:1.5px solid var(--amber); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono'; font-weight:700; color:var(--amber); font-size:13px;
+  }
+  .brand-name{ font-weight:700; font-size:18px; letter-spacing:0.04em; }
+  .brand-name span{ color:var(--amber); }
+  nav.links{ display:flex; gap:36px; font-size:14.5px; color:var(--off-dim); }
+  nav.links a:hover{ color:var(--amber); }
+  .nav-cta{
+    border:1px solid var(--amber); color:var(--amber); padding:9px 20px;
+    font-size:14px; border-radius:var(--radius); transition:.2s;
+  }
+  .nav-cta:hover{ background:var(--amber); color:var(--ink); }
+  @media (max-width:880px){ nav.links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{ position:relative; z-index:1; padding:120px 0 90px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--teal);
+    display:flex; align-items:center; gap:10px; margin-bottom:28px;
+  }
+  .eyebrow::before{ content:''; width:28px; height:1px; background:var(--teal); }
+  .hero h1{
+    font-size:clamp(34px, 5.2vw, 60px);
+    font-weight:800; line-height:1.2; max-width:880px; margin-bottom:26px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--amber); }
+  .hero p.lead{
+    font-size:18px; color:var(--off-dim); max-width:620px; margin-bottom:42px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--amber); color:var(--ink); padding:14px 28px; font-weight:700;
+    font-size:15px; border-radius:var(--radius); display:inline-block;
+  }
+  .btn-ghost{
+    border:1px solid var(--line); color:var(--off); padding:14px 28px;
+    font-size:15px; border-radius:var(--radius); display:inline-block;
+  }
+  .btn-ghost:hover{ border-color:var(--off-dim); }
+
+  .formula-strip{
+    margin-top:70px; padding-top:34px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:0; justify-content:space-between;
+  }
+  .formula-item{
+    flex:1; min-width:150px; padding:0 18px; border-right:1px solid var(--line);
+  }
+  .formula-item:first-child{ padding-left:0; }
+  .formula-item:last-child{ border-right:none; }
+  .formula-item .f{ font-family:'IBM Plex Mono'; font-size:22px; color:var(--amber); }
+  .formula-item .l{ font-size:12.5px; color:var(--off-dim); margin-top:6px; }
+
+  /* ---------- Section heading ---------- */
+  .sec-head{ margin-bottom:54px; }
+  .sec-tag{
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--amber);
+    margin-bottom:14px;
+  }
+  .sec-title{ font-size:clamp(26px,3.4vw,38px); font-weight:800; max-width:680px; }
+  .sec-sub{ color:var(--off-dim); margin-top:14px; max-width:600px; font-size:15.5px; }
+
+  section{ position:relative; z-index:1; padding:90px 0; }
+  section.alt{ background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+
+  /* ---------- Products ---------- */
+  .products-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:760px){ .products-grid{ grid-template-columns:1fr; } }
+
+  .spec-card{ background:var(--ink); padding:38px 34px; position:relative; }
+  .spec-img{
+    width:100%; height:180px; object-fit:contain; background:var(--panel);
+    border:1px solid var(--line); border-radius:2px; margin-bottom:22px; padding:14px;
+  }
+  .spec-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:22px; }
+  .spec-id{ font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--off-dim); }
+  .spec-grade{
+    font-family:'IBM Plex Mono'; font-weight:700; font-size:13px;
+    color:var(--ink); background:var(--amber); padding:4px 10px; border-radius:2px;
+  }
+  .spec-card h3{ font-size:21px; font-weight:700; margin-bottom:10px; }
+  .spec-conc{
+    font-family:'IBM Plex Mono'; font-size:46px; font-weight:700; color:var(--amber);
+    line-height:1; margin:18px 0 6px;
+  }
+  .spec-conc sup{ font-size:18px; color:var(--off-dim); }
+  .spec-desc{ font-size:14.5px; color:var(--off-dim); margin-bottom:20px; }
+  .spec-brands{ display:flex; gap:8px; flex-wrap:wrap; }
+  .brand-chip{
+    font-family:'IBM Plex Mono'; font-size:12px; border:1px solid var(--line);
+    padding:6px 12px; border-radius:2px; color:var(--off);
+  }
+
+  /* ---------- Why grid ---------- */
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:36px; }
+  @media (max-width:820px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-item{ border-top:2px solid var(--amber-dim); padding-top:22px; }
+  .why-num{ font-family:'IBM Plex Mono'; color:var(--teal); font-size:13px; margin-bottom:14px;}
+  .why-item h4{ font-size:18px; font-weight:700; margin-bottom:10px; }
+  .why-item p{ color:var(--off-dim); font-size:14.5px; }
+
+  /* ---------- Process ---------- */
+  .process{ display:flex; gap:0; border:1px solid var(--line); }
+  @media (max-width:820px){ .process{ flex-direction:column; } }
+  .process-step{ flex:1; padding:30px 26px; border-right:1px solid var(--line); }
+  .process-step:last-child{ border-right:none; }
+  @media (max-width:820px){ .process-step{ border-right:none; border-top:1px solid var(--line); } .process-step:first-child{border-top:none;} }
+  .process-step .pn{ font-family:'IBM Plex Mono'; color:var(--amber); font-size:13px; margin-bottom:12px;}
+  .process-step h5{ font-size:16px; font-weight:700; margin-bottom:8px; }
+  .process-step p{ font-size:14px; color:var(--off-dim); }
+
+  /* ---------- Contact ---------- */
+  .contact-wrap{ display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:start; }
+  @media (max-width:880px){ .contact-wrap{ grid-template-columns:1fr; } }
+  .contact-list{ display:flex; flex-direction:column; gap:0; margin-top:30px; }
+  .contact-row{ display:flex; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--line); }
+  .contact-row .k{ color:var(--off-dim); font-size:14px; }
+  .contact-row .v{ font-family:'IBM Plex Mono'; font-size:14.5px; }
+  .contact-panel{
+    background:var(--panel); border:1px solid var(--line); padding:36px;
+  }
+  .contact-panel p{ color:var(--off-dim); font-size:14.5px; margin-bottom:24px; }
+  .form-row{ margin-bottom:16px; }
+  .form-row label{ display:block; font-size:13px; color:var(--off-dim); margin-bottom:7px; }
+  .form-row input, .form-row textarea{
+    width:100%; background:var(--ink); border:1px solid var(--line); color:var(--off);
+    padding:12px 14px; border-radius:2px; font-family:'Inter'; font-size:14.5px;
+  }
+  .form-row textarea{ resize:vertical; min-height:90px; }
+  .form-submit{
+    width:100%; background:var(--amber); color:var(--ink); font-weight:700;
+    padding:14px; border:none; border-radius:2px; font-size:15px; cursor:pointer; font-family:'Inter';
+  }
+
+  footer{ border-top:1px solid var(--line); padding:34px 0; position:relative; z-index:1; }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-row .fmono{ font-family:'IBM Plex Mono'; font-size:12.5px; color:var(--off-dim); }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-mark">Ax</div>
+      <div class="brand-name">AXIA <span>INOVA</span></div>
+    </div>
+    <nav class="links">
+      <a href="#products">Products</a>
+      <a href="#about-us">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Request a Quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AXIA INOVA — RAW MATERIAL TRADING, UAE</div>
+    <h1>Sourcing &amp; Supply of <em>Chemical Raw Materials</em><br>to Global Standards</h1>
+    <p class="lead">
+      AXIA INOVA, based in Dubai, United Arab Emirates, supplies industrial and food-grade chemical raw materials sourced from trusted international brands to manufacturers and buyers across the region.
+    </p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">View Products</a>
+      <a href="#contact" class="btn-ghost">Request a Quote</a>
+    </div>
+
+    <div class="formula-strip">
+      <div class="formula-item" style="padding-left:0;">
+        <div class="f">H₂O₂</div>
+        <div class="l">Hydrogen Peroxide 35% &amp; 50%</div>
+      </div>
+      <div class="formula-item">
+        <div class="f">C₃H₈O</div>
+        <div class="l">Isopropyl Alcohol (IPA)</div>
+      </div>
+      <div class="formula-item">
+        <div class="f">C₅H₈O₂</div>
+        <div class="l">Glutaraldehyde</div>
+      </div>
+      <div class="formula-item">
+        <div class="f">UAE → GLOBAL</div>
+        <div class="l">Sourcing &amp; Logistics Route</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// PRODUCT LINE</div>
+      <div class="sec-title">Products We Supply</div>
+      <div class="sec-sub">All products are available in industrial and food grade, supplied with quality documentation and flexible order volumes.</div>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="spec-card">
+        <img class="spec-img" src="images/pasha-35.jpeg" alt="Hydrogen Peroxide 35% Pasha">
+        <div class="spec-top">
+          <div class="spec-id">SPEC / 001 — FOOD &amp; INDUSTRIAL</div>
+          <div class="spec-grade">GRADE 35%</div>
+        </div>
+        <h3>Hydrogen Peroxide 35%</h3>
+        <div class="spec-conc">35<sup>%</sup></div>
+        <div class="spec-desc">Food and industrial grade, suitable for packaging, sanitation and food processing industries.</div>
+        <div class="spec-brands">
+          <span class="brand-chip">PASHA</span>
+          <span class="brand-chip">EVONIK</span>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <img class="spec-img" src="images/pasha-50.jpeg" alt="Hydrogen Peroxide 50% Pasha">
+        <div class="spec-top">
+          <div class="spec-id">SPEC / 002 — INDUSTRIAL</div>
+          <div class="spec-grade">GRADE 50%</div>
+        </div>
+        <h3>Hydrogen Peroxide 50%</h3>
+        <div class="spec-conc">50<sup>%</sup></div>
+        <div class="spec-desc">High concentration for industrial applications, bleaching and heavy chemical processes.</div>
+        <div class="spec-brands">
+          <span class="brand-chip">PASHA</span>
+          <span class="brand-chip">EVONIK</span>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <img class="spec-img" src="images/ipa-metron.jpeg" alt="Isopropyl Alcohol Metron">
+        <div class="spec-top">
+          <div class="spec-id">SPEC / 003 — SOLVENT</div>
+          <div class="spec-grade">IPA</div>
+        </div>
+        <h3>Isopropyl Alcohol</h3>
+        <div class="spec-conc">99<sup>%</sup></div>
+        <div class="spec-desc">Widely used industrial solvent for disinfectants, printing, electronics and chemical industries.</div>
+        <div class="spec-brands">
+          <span class="brand-chip">MERTON</span>
+          <span class="brand-chip">LG</span>
+        </div>
+      </div>
+
+      <div class="spec-card">
+        <img class="spec-img" src="images/glutaraldehyde.jpeg" alt="Glutaraldehyde">
+        <div class="spec-top">
+          <div class="spec-id">SPEC / 004 — DISINFECTANT</div>
+          <div class="spec-grade">GLUTARALDEHYDE</div>
+        </div>
+        <h3>Glutaraldehyde</h3>
+        <div class="spec-conc">50<sup>%</sup></div>
+        <div class="spec-desc">Disinfectant and sterilizing agent widely used in healthcare and sanitation industries.</div>
+        <div class="spec-brands">
+          <span class="brand-chip">INDUSTRIAL GRADE</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="about-us">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// ABOUT US</div>
+      <div class="sec-title">About Us</div>
+      <div class="sec-sub" style="max-width:760px;">
+        AXIA INOVA is a Dubai-based company focused on the import and supply of chemical raw materials for a range of industries. By building direct relationships with reputable international manufacturers, we've made the sourcing process shorter, more transparent and more reliable for buyers across the region. Our team stays involved from initial inquiry to final delivery, ensuring every shipment matches the requested grade, brand and documentation.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// SERVICES</div>
+      <div class="sec-title">Our Services</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <h4>Raw Material Sourcing</h4>
+        <p>Direct sourcing of industrial and food-grade chemicals based on customer-requested grade and volume.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <h4>Shipping &amp; Customs Handling</h4>
+        <p>End-to-end coordination of international shipping, customs documentation and on-time delivery.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <h4>Technical &amp; Grade Consultation</h4>
+        <p>Guidance on selecting the right grade and brand based on the intended industrial or food-grade application.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// WHY AXIA INOVA</div>
+      <div class="sec-title">Why AXIA INOVA</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01 / SOURCING</div>
+        <h4>Direct Brand Sourcing</h4>
+        <p>Direct partnerships with manufacturers such as Evonik and Pasha, with no unnecessary intermediaries and guaranteed product authenticity.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02 / LOCATION</div>
+        <h4>Strategic UAE Base</h4>
+        <p>A strategic location in the United Arab Emirates, enabling faster shipping and greater flexibility in customs clearance and logistics.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03 / DOCUMENTATION</div>
+        <h4>Quality Certification</h4>
+        <p>COA and technical documentation provided for every shipment, tailored to the needs of industrial and import buyers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-tag">// HOW IT WORKS</div>
+      <div class="sec-title">Our Process</div>
+    </div>
+    <div class="process">
+      <div class="process-step">
+        <div class="pn">01</div>
+        <h5>Inquiry &amp; Requirements</h5>
+        <p>Share the material type, grade and required volume through our contact form.</p>
+      </div>
+      <div class="process-step">
+        <div class="pn">02</div>
+        <h5>Proforma Invoice</h5>
+        <p>We provide pricing, payment terms and delivery timeline based on your request.</p>
+      </div>
+      <div class="process-step">
+        <div class="pn">03</div>
+        <h5>Sourcing &amp; Packaging</h5>
+        <p>The product is sourced from the chosen brand and prepared for international shipping.</p>
+      </div>
+      <div class="process-step">
+        <div class="pn">04</div>
+        <h5>Shipping &amp; Delivery</h5>
+        <p>The shipment is dispatched with full customs and quality documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-wrap">
+      <div>
+        <div class="sec-tag">// GET IN TOUCH</div>
+        <div class="sec-title">Request a Quote</div>
+        <div class="sec-sub">Contact us to receive pricing and technical specifications for our products.</div>
+        <div class="contact-list">
+          <div class="contact-row"><span class="k">Company</span><span class="v">AXIA INOVA — UAE</span></div>
+          <div class="contact-row"><span class="k">Phone / WhatsApp</span><span class="v">+971 56 467 6365</span></div>
+          <div class="contact-row"><span class="k">Address</span><span class="v">Business Way, Dubai, UAE</span></div>
+        </div>
+      </div>
+      <div class="contact-panel">
+        <p>Fill out the form below and our team will get back to you shortly.</p>
+        <form onsubmit="event.preventDefault(); alert('Your request has been submitted. We will contact you shortly.');">
+          <div class="form-row">
+            <label>Name &amp; Company</label>
+            <input type="text" required>
+          </div>
+          <div class="form-row">
+            <label>Email or Phone Number</label>
+            <input type="text" required>
+          </div>
+          <div class="form-row">
+            <label>Product &amp; Required Volume</label>
+            <textarea required></textarea>
+          </div>
+          <button class="form-submit" type="submit">Submit Request</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="fmono">© 2026 AXIA INOVA — ALL RIGHTS RESERVED</div>
+    <div class="fmono">BUSINESS WAY, DUBAI, UAE · +971 56 467 6365</div>
+  </div>
+</footer>
+
+</body>
+</html>
